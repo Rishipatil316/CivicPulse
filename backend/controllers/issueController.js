@@ -37,7 +37,7 @@ const getIssues = async (req, res) => {
     if (department) filter.department = department;
 
     const issues = await Issue.find(filter)
-      .populate('createdBy', 'name email')
+      .populate('createdBy', 'name')
       .sort({ createdAt: -1 });
 
     res.status(200).json(issues);
@@ -50,7 +50,7 @@ const getIssues = async (req, res) => {
 const getIssueById = async (req, res) => {
   try {
     const issue = await Issue.findById(req.params.id)
-      .populate('createdBy', 'name email')
+      .populate('createdBy', 'name')
       .populate('supporters', 'name');
 
     if (!issue) {

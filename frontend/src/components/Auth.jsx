@@ -27,7 +27,7 @@ function Auth({ onLoginSuccess, initialMode = 'login', onSwitchMode, onGoHome })
     name: '',
     email: '',
     password: '',
-    role: 'citizen',
+
   });
 
   const [otp, setOtp] = useState('');
@@ -429,45 +429,6 @@ function Auth({ onLoginSuccess, initialMode = 'login', onSwitchMode, onGoHome })
                   </div>
                 </div>
 
-                {!isLogin && (
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
-                      Account Role
-                    </label>
-                    <div className="grid grid-cols-2 gap-3">
-                      <button
-                        type="button"
-                        onClick={() => setFormData((p) => ({ ...p, role: 'citizen' }))}
-                        className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                          formData.role === 'citizen'
-                            ? 'border-teal-600 bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300'
-                            : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300'
-                        }`}
-                      >
-                        <div className="flex items-center gap-2 font-bold text-sm">
-                          <User className="w-4 h-4" /> Citizen
-                        </div>
-                        <div className="text-[11px] opacity-80 mt-0.5">Report & Upvote</div>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => setFormData((p) => ({ ...p, role: 'admin' }))}
-                        className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                          formData.role === 'admin'
-                            ? 'border-teal-600 bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300'
-                            : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300'
-                        }`}
-                      >
-                        <div className="flex items-center gap-2 font-bold text-sm">
-                          <Shield className="w-4 h-4" /> Ward Admin
-                        </div>
-                        <div className="text-[11px] opacity-80 mt-0.5">Resolve & Track</div>
-                      </button>
-                    </div>
-                  </div>
-                )}
-
                 <Button
                   type="submit"
                   variant="primary"
@@ -482,7 +443,7 @@ function Auth({ onLoginSuccess, initialMode = 'login', onSwitchMode, onGoHome })
               </form>
 
               {/* Quick Demo Logins */}
-              {isLogin && (
+              {import.meta.env.DEV && isLogin && (
                 <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
                   <p className="text-xs font-semibold text-center text-slate-500 dark:text-slate-400">
                     Instant Portfolio Demo Access

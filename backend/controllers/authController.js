@@ -11,7 +11,7 @@ const generateOTP = () => {
 // @desc  Register a new user + send OTP
 const registerUser = async (req, res) => {
   try {
-    let { name, email, password, role } = req.body;
+    let { name, email, password } = req.body;
     if (!email) {
       return res.status(400).json({ message: 'Email is required' });
     }
@@ -36,7 +36,7 @@ const registerUser = async (req, res) => {
       name,
       email,
       password: hashedPassword,
-      role: role === 'admin' ? 'admin' : 'citizen', // safety: default to citizen
+      role: 'citizen',
       otp,
       otpExpires
     });
@@ -142,6 +142,11 @@ const loginUser = async (req, res) => {
 
     if (!user.isVerified) {
       return res.status(400).json({ message: 'Please verify your email first' });
+    }
+
+    if ((process.env.VERCEL || process.env.NODE_ENV === 'production') &&
+        ['admin@civicpulse.in', 'citizen@civicpulse.in'].includes(user.email)) {
+      return res.status(403).json({ message: 'Demo accounts are local only.' });
     }
 
     // Compare entered password with hashed password in database
